@@ -17,9 +17,9 @@ c=mix(c,h<0.?vec3(.40,.68,.70):vec3(.93,.96,.94),ln*ix*(h<0.?.42:.8));float co=a
 const sh=(y,s)=>{const x=g.createShader(y);g.shaderSource(x,s);g.compileShader(x);if(!g.getShaderParameter(x,g.COMPILE_STATUS))throw g.getShaderInfoLog(x);return x},P=g.createProgram();
 g.attachShader(P,sh(g.VERTEX_SHADER,V));g.attachShader(P,sh(g.FRAGMENT_SHADER,F));g.linkProgram(P);g.useProgram(P);const u=n=>g.getUniformLocation(P,n),U={r:u('r'),m:u('m'),t:u('t'),k:u('k'),d:u('d')};
 const still=matchMedia('(prefers-reduced-motion:reduce)');let D=1,vis=true,raf=0,mx=9,my=9,tx=9,ty=9,k=0,tk=0;
-const size=()=>{D=Math.min(devicePixelRatio||1,1.6);const b=c.getBoundingClientRect();c.width=Math.round(b.width*D);c.height=Math.round(b.height*D);g.viewport(0,0,c.width,c.height);draw(performance.now())};
-function draw(now){g.uniform2f(U.r,c.width,c.height);g.uniform2f(U.m,mx,my);g.uniform1f(U.t,still.matches?0:now/1000);g.uniform1f(U.k,k);g.uniform1f(U.d,D);g.drawArrays(g.TRIANGLES,0,3)}
-function loop(now){raf=0;if(!vis)return;mx+=(tx-mx)*.12;my+=(ty-my)*.12;k+=(tk-k)*.06;draw(now);if(!still.matches||Math.abs(tk-k)>.004||Math.abs(tx-mx)>.002)raf=requestAnimationFrame(loop)}
+const size=()=>{D=Math.min(devicePixelRatio||1,1.5)*q;const b=c.getBoundingClientRect();c.width=Math.round(b.width*D);c.height=Math.round(b.height*D);g.viewport(0,0,c.width,c.height);draw(performance.now())};
+let q=1,slow=0,last=0;function draw(now){g.uniform2f(U.r,c.width,c.height);g.uniform2f(U.m,mx,my);g.uniform1f(U.t,0);g.uniform1f(U.k,k);g.uniform1f(U.d,D);g.drawArrays(g.TRIANGLES,0,3)}
+function loop(now){raf=0;if(!vis)return;const dt=now-last;last=now;if(dt>45&&dt<400){if(++slow>8&&q>.5){q*=.75;slow=0;size()}}else if(dt<30&&slow)slow--;mx+=(tx-mx)*.12;my+=(ty-my)*.12;k+=(tk-k)*.06;draw(now);if(Math.abs(tk-k)>.004||Math.abs(tx-mx)>.002||Math.abs(ty-my)>.002)raf=requestAnimationFrame(loop)}
 const go=()=>{if(!raf&&vis)raf=requestAnimationFrame(loop)};
 const hero=c.parentElement,mv=e=>{const b=c.getBoundingClientRect();tx=((e.clientX-b.left)*2-b.width)/b.height;ty=(b.height-(e.clientY-b.top)*2)/b.height;if(k<.02){mx=tx;my=ty}tk=1;go()};
 hero.addEventListener('pointermove',mv);hero.addEventListener('pointerdown',mv);hero.addEventListener('pointerleave',()=>{tk=0;go()});hero.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse'){tk=0;go()}});
