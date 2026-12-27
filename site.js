@@ -6,7 +6,7 @@ precision highp float;uniform vec2 r,m;uniform float t,k,d;out vec4 o;
 float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
 float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*f*(f*(f*6.-15.)+10.);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+1.),f.x),f.y);}
 float fb(vec2 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*n(p);p=mat2(.8,.6,-.6,.8)*p*2.03;a*=.48;}return s;}
-float H(vec2 p){vec2 c=r.x>r.y*1.05?vec2(.50*r.x/r.y,.07):vec2(.10,.42);vec2 q=p-c;float s=r.x>r.y*1.05?1.:.62;q/=s;q=mat2(.985,-.17,.17,.985)*q;
+float H(vec2 p){vec2 c=r.x>r.y*1.05?vec2(.56*r.x/r.y,.09):vec2(.10,.42);vec2 q=p-c;float s=r.x>r.y*1.05?clamp(r.x/r.y/1.72,.68,1.):.62;q/=s;q=mat2(.985,-.17,.17,.985)*q;
 float e=1.-length(q/vec2(1.08,.47));float b=fb(q*2.3+vec2(3.1,7.7+t*.012));float rd=exp(-pow((q.y-.05+.10*sin(q.x*3.))/.17,2.))*exp(-q.x*q.x*1.3);
 float u=e*.62+(b-.47)*.85+rd*.34*smoothstep(-.2,.6,e);vec2 w=(p-m);return u+k*.42*exp(-dot(w,w)/.032);}
 void main(){vec2 p=(gl_FragCoord.xy*2.-r)/r.y;float h=H(p),N=13.,x=h*N,f=fwidth(x),l=floor(x);
