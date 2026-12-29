@@ -117,7 +117,7 @@ void main(){
     float fr=mix(.82,.16,smoothstep(0.,.36,-p.y));
     c=mix(sea,c,fr);c+=glow*.05*max(r,0.)*exp(p.y*7.);
   }else c=scene(p);
-  c*=fy.y*mix(.0,1.,smoothstep(0.,.55,intro));
+  c*=fy.y*mix(.45,1.,smoothstep(0.,.55,intro));
   c=c*(1.+c*.12)/(1.+c*.42);c=mix(c,c*c*(3.-2.*c),.18);
   vec2 v=gl_FragCoord.xy/res-.5;c*=1.-dot(v,v)*.42;
   c=pow(max(c,0.),vec3(.4545));
