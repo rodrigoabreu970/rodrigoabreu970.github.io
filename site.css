@@ -29,12 +29,12 @@ p{text-wrap:pretty}ul,ol,dl{padding:0;list-style:none}
 
 /* Cabeçalho */
 .topo{position:fixed;inset:0 0 auto;z-index:10;display:flex;align-items:center;gap:clamp(12px,2.4vw,32px);padding:14px var(--mx);view-transition-name:topo}
-.topo:before{content:"";position:absolute;inset:0 0 -22px;z-index:-1;background:linear-gradient(var(--f0),transparent);opacity:0;transition:opacity .4s;pointer-events:none}
-.topo.baixo:before{opacity:.96}
+.topo:before{content:"";position:absolute;inset:0 0 -26px;z-index:-1;background:linear-gradient(var(--f0) 66%,transparent);opacity:0;transition:opacity .4s;pointer-events:none}
+.topo.baixo:before{opacity:1}
 .marca{display:flex;align-items:center;min-height:44px;margin-right:auto}.marca svg{width:62px;fill:currentColor}
 .marca path{transition:transform .6s var(--ez)}.marca:hover .r{transform:translateX(-26px)}.marca:hover .a{transform:translateX(26px)}
 .topo nav{display:flex;gap:clamp(12px,2vw,28px)}.topo nav a,.ling{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:.95rem;font-weight:500;color:var(--t)}
-.topo nav a span{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:3px;transition:background-size .45s var(--ez)}
+.topo nav a span{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-block:3px;transition:background-size .45s var(--ez)}
 .topo nav a:hover span,.topo nav a[aria-current] span{background-size:100% 1px}
 .hora{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--l);border-radius:50%;background:color-mix(in srgb,var(--f0) 45%,transparent);transition:border-color .3s}
 .hora:hover{border-color:var(--a)}.hora i,.amb i{display:block;border-radius:50%;background:var(--g)}.hora i{width:20px;height:20px}
